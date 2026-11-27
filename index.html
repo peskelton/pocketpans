@@ -39,7 +39,7 @@
         "@type": "Offer",
         "url": "https://pocketpans.com/#cupcake-section",
         "priceCurrency": "USD",
-        "price": "19.88",
+        "price": "20.00",
         "availability": "https://schema.org/InStock",
         "itemCondition": "https://schema.org/NewCondition",
         "shippingDetails": {
@@ -73,7 +73,7 @@
         "@type": "Offer",
         "url": "https://pocketpans.com/#pizza-section",
         "priceCurrency": "USD",
-        "price": "21.88",
+        "price": "22.00",
         "availability": "https://schema.org/InStock",
         "itemCondition": "https://schema.org/NewCondition",
         "shippingDetails": {
@@ -332,6 +332,16 @@ body { background: var(--white); overflow-x: hidden; -webkit-font-smoothing: ant
 @media (prefers-reduced-motion: reduce) {
   .viewer .slide { transition: none; }
 }
+/* ─── BLACK FRIDAY DEAL (hides itself after BF_END; delete this block, the section and its script any time after) ─── */
+.bf-deal { background: var(--ink); color: var(--cream); text-align: center; padding: calc(var(--hang) + 1.5rem) 5% 2rem; }
+.bf-deal .bf-label { display: block; font-size: .75rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #e8866f; margin-bottom: .6rem; }
+.bf-deal h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 500; letter-spacing: -.03em; line-height: 1.05; font-size: clamp(2.1rem, 5vw, 3.6rem); }
+.bf-deal h2 em { font-style: italic; color: #e8866f; font-weight: 500; }
+.bf-deal p { color: rgba(250,245,238,.8); margin-top: .6rem; font-size: clamp(1rem, 1.6vw, 1.2rem); }
+.bf-deal .btn { margin-top: 1.4rem; padding: 1rem 2.4rem; font-size: 1.1rem; }
+.bf-deal + .intro-text { padding-top: clamp(1.75rem, 3.5vw, 3rem); }
+.bf-over .bf-deal { display: none; }
+.bf-over .bf-deal + .intro-text { padding-top: calc(var(--hang) + clamp(1.5rem, 3vw, 2.5rem)); }
 </style>
 </head>
 <body>
@@ -350,6 +360,18 @@ body { background: var(--white); overflow-x: hidden; -webkit-font-smoothing: ant
 </header>
 
 <main id="top">
+
+<!-- ═══ BLACK FRIDAY DEAL ═══ -->
+<script>
+  /* BF_END: when the deal banner disappears (end of Cyber Monday, Nov 30 2026, Pacific time) */
+  if (Date.now() >= Date.parse('2026-12-01T00:00:00-08:00')) document.documentElement.classList.add('bf-over');
+</script>
+<section class="bf-deal" aria-labelledby="bf-title">
+  <span class="bf-label">Black Friday</span>
+  <h2 id="bf-title">Both pans for <em>$37.80.</em></h2>
+  <p>PocketCakes and PocketPies together in one bundle on Amazon.</p>
+  <a class="btn btn-primary" href="https://www.amazon.com/dp/B0HL6GB6RG" target="_blank" rel="noopener">Get the bundle on Amazon</a>
+</section>
 
 <!-- ═══ HERO: auto-rotating full-bleed viewer (2 s) ═══ -->
 <section class="intro-text">
